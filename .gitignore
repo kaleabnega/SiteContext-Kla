@@ -15,6 +15,9 @@ experiment/pcbert_kla_clean/outputs/*
 experiment/pcbert_kla_clean/downloaded-dataset/
 kaggle-outputs/
 experiment/manuscript/old/
+/experiment/manuscript/revision/
+/experiment/manuscript/revision.zip
+/experiment/manuscript/analysis/generate_sitecontext_figures.py
 baselines/upstream_sources/
 !experiment/pcbert_kla_clean/outputs/
 !experiment/pcbert_kla_clean/outputs/paper_reported_metrics.json
