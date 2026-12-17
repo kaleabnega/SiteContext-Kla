@@ -11,6 +11,10 @@ also staged locally in directories named after each model. Their binaries are
 ignored by Git. Verify the selected-model copy with
 `sha256sum -c SHA256SUMS` from this directory.
 
+The [manuscript release](../../releases/sitecontext-kla-v1/README.md) includes
+label-free per-site validation, held-out, and KlaDB scores, together with a
+site index and verification hashes. It does not add fitted comparator weights.
+
 HybridKla's five 41-file ensembles remain in the HPC experiment store because
 their combined checkpoint footprint exceeds local free disk space. Comparator
 weights are not included in a Git clone or available as a public download
