@@ -58,6 +58,6 @@ multi-file HybridKla runs and external pretrained backbones. Benchmark scores
 should be regenerated on the locked manifests, not compared with published
 scores from different splits.
 
-Fitted five-seed comparator checkpoints are available as separate
-[v1.0.1 release assets](releases/sitecontext-kla-v1/COMPARATOR_CHECKPOINTS.md).
-These large files are not included in a Git clone.
+Fitted comparator checkpoints are catalogued separately. Their
+[release status and archive layout](releases/sitecontext-kla-v1/COMPARATOR_CHECKPOINTS.md)
+are documented; the comparator checkpoint release is not yet public.
