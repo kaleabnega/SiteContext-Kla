@@ -58,6 +58,7 @@ multi-file HybridKla runs and external pretrained backbones. Benchmark scores
 should be regenerated on the locked manifests, not compared with published
 scores from different splits.
 
-Fitted comparator checkpoints are catalogued separately. Their
-[release status and archive layout](releases/sitecontext-kla-v1/COMPARATOR_CHECKPOINTS.md)
-are documented; the comparator checkpoint release is not yet public.
+Fitted five-seed checkpoints for TransKla, AttentionKla, PCBert-Kla, and
+adapted DeepKla are in the
+[v1.0.2 comparator release](releases/sitecontext-kla-v1/COMPARATOR_CHECKPOINTS.md).
+Adapted HybridKla checkpoints are catalogued but are not publicly distributed.

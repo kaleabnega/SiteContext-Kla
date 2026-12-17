@@ -1,8 +1,8 @@
 # SiteContext-Kla manuscript release
 
 This directory contains the site index and per-site scores for the
-SiteContext-Kla manuscript. The published GitHub release is `v1.0.0`. A
-comparator checkpoint release is being prepared separately.
+SiteContext-Kla manuscript. The `v1.0.0` GitHub release published the selected
+model and predictions; `v1.0.2` adds four comparator checkpoint families.
 The five SiteContext-Kla runs use seeds 42, 123, 777, 2025, and 3407. Each
 seed is an independent fitted network; scores are not averaged across seeds.
 
@@ -23,8 +23,9 @@ The `clear_heldout.csv` file contains one record per method, seed, and site;
 it does not represent a cross-seed ensemble. Adapted HybridKla retains its
 own within-seed fold ensemble. Join scores to the regenerated locked manifest
 by accession and one-based position to recover labels for metric calculation.
-The [comparator checkpoint status](COMPARATOR_CHECKPOINTS.md) is documented
-separately. These weights are not yet publicly downloadable. See the
+The [comparator checkpoint release](COMPARATOR_CHECKPOINTS.md) provides
+TransKla, AttentionKla, PCBert-Kla, and adapted DeepKla weights. Adapted
+HybridKla weights are not included. See the
 [checkpoint catalog](../../artifacts/checkpoints/README.md) for their
 original experiment paths.
 
