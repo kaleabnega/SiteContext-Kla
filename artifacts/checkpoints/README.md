@@ -8,19 +8,20 @@ validation predictions are retained locally but not versioned. The fitted
 local-only, protein-context-only, TransKla,
 DeepKla, AttentionKla, PCBert-Kla, and conventional baseline artifacts are
 also staged locally in directories named after each model. Their binaries are
-ignored by Git. Verify the selected-model copy with
+ignored by Git. The five-seed comparator checkpoints are distributed as
+separate [v1.0.1 release assets](../../releases/sitecontext-kla-v1/COMPARATOR_CHECKPOINTS.md).
+Verify the selected-model copy with
 `sha256sum -c SHA256SUMS` from this directory.
 
 The [manuscript release](../../releases/sitecontext-kla-v1/README.md) includes
 label-free per-site validation, held-out, and KlaDB scores, together with a
-site index and verification hashes. It does not add fitted comparator weights.
+site index and verification hashes.
 
-HybridKla's five 41-file ensembles remain in the HPC experiment store because
-their combined checkpoint footprint exceeds local free disk space. Comparator
-weights are not included in a Git clone or available as a public download
-from this repository. An artifact repository must be supplied for independent
-use of those fitted comparators; do not treat this catalog as their weight
-release.
+HybridKla's five 41-file ensembles total approximately 15 GB. They are split
+into independently downloadable release assets, each below GitHub's per-asset
+size limit. A Git clone alone does not contain the comparator weights. The
+release assets contain fitted study checkpoints, not external pretrained
+backbones or source-derived labeled data.
 
 All paths below are relative to
 `experiment/pcbert_kla_clean/outputs/` in the HPC working copy. The five
