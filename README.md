@@ -1,64 +1,77 @@
 # SiteContext-Kla
 
-SiteContext-Kla predicts lysine lactylation sites from a 51-residue local
-window and the candidate's full protein sequence. The selected model combines
-a two-layer local BiLSTM with frozen ESM2-150M residue representations. It
-uses a direct candidate-lysine representation and a masked mean summary of
-the full protein. Each reported training seed produces one prediction network;
-the five-seed evaluations are independent repetitions, not an ensemble.
+SiteContext-Kla predicts human protein lysine lactylation sites using the
+sequence surrounding a candidate lysine and a representation of its full
+protein. The local pathway encodes a 51-residue, lysine-centered window with
+learned residue and position embeddings and a two-layer bidirectional LSTM.
+The protein-context pathway uses frozen ESM2-150M residue representations.
+Candidate-site and pooled context vectors from both pathways are combined by
+one classifier. Each training seed yields a separate fitted predictor; the
+reported five-run results are not a cross-seed ensemble.
 
+![SiteContext-Kla architecture](docs/sitecontext_kla_architecture.png)
 
-## Repository map
+## Study data and evaluation
 
-| Path | Purpose |
+The primary benchmark contains 29,431 accession-verified CLEAR-Lactyl
+candidate sites, partitioned into protein- and qualifying homology-group-
+disjoint training, validation, and held-out sets. The held-out set contains
+5,888 sites. Across five independent training seeds, SiteContext-Kla achieved
+held-out AUPRC 0.8943 +/- 0.0031 (mean +/- sample standard deviation).
+Screened KlaDB cohorts provide separate-source evaluations at lower annotated-
+positive fractions. Sites without reported lactylation are putative negatives;
+model outputs are prediction scores, not calibrated biological probabilities.
+
+The [benchmark protocol](experiment/sitecontext_kla/review_data/clear_lactyl_v1/README.md)
+specifies source checksums, quality control, homology grouping, and partition
+generation. Source-derived sequences and labels are not redistributed here.
+The [release manifest](releases/sitecontext-kla-v1/README.md) supplies a
+label-free site index and per-site scores, with instructions for reconstructing
+the labeled benchmark from its original sources.
+
+## Repository layout
+
+| Location | Contents |
 |---|---|
-| `experiment/pcbert_kla_clean/src/pcbert_kla_clean/` | Model, training, data preparation, and evaluation code |
-| `experiment/pcbert_kla_clean/scripts/predict_sitecontext_kla.py` | Prediction on user-provided proteins and candidate positions |
-| `experiment/pcbert_kla_clean/examples/` | Example protein, sites, and reference scores |
-| `experiment/pcbert_kla_clean/tests/` | Automated checks |
-| `experiment/pcbert_kla_clean/review_data/clear_lactyl_v1/` | Benchmark protocol, group assignments, and similarity analysis |
-| `experiment/pcbert_kla_clean/review_data/clear_kladb_external_v1/` | Screened separate-source evaluation cohorts |
-| `releases/sitecontext-kla-v1/` | Manuscript site index, per-site scores, checksums, and release notes |
-| `artifacts/checkpoints/` | Fitted-checkpoint catalog and local SiteContext-Kla weights |
-| `experiment/pcbert_kla_clean/hpc/` | Slurm training and evaluation jobs |
-| `baselines/` | Reference implementations and baseline material |
-| `experiment/manuscript/` | Manuscript and analysis files |
-| `experiment-1/` | Historical source-provenance and structure feasibility audit |
+| [`experiment/sitecontext_kla/src/sitecontext_kla/`](experiment/sitecontext_kla/src/sitecontext_kla/) | Model, data processing, training, and metric implementations |
+| [`experiment/sitecontext_kla/scripts/`](experiment/sitecontext_kla/scripts/) | Dataset preparation, training, evaluation, and inference entry points |
+| [`experiment/sitecontext_kla/hpc/`](experiment/sitecontext_kla/hpc/) | Slurm job definitions and execution notes |
+| [`experiment/sitecontext_kla/tests/`](experiment/sitecontext_kla/tests/) | Automated tests |
+| [`experiment/sitecontext_kla/review_data/`](experiment/sitecontext_kla/review_data/) | Benchmark protocols and audit outputs |
+| [`baselines/`](baselines/) | Comparator source material and upstream provenance |
+| [`artifacts/checkpoints/`](artifacts/checkpoints/) | SiteContext-Kla checkpoints and comparator checkpoint catalog |
+| [`releases/sitecontext-kla-v1/`](releases/sitecontext-kla-v1/) | Site index, saved predictions, hashes, and release notes |
+| [`archive/`](archive/) | Auxiliary provenance analysis and exploratory records |
 
-The `main.ipynb` notebook, historical token-gated experiments, and
-`experiment-1/` are retained for provenance; they are not the selected
-SiteContext-Kla inference route. Routine generated outputs and downloaded
-source data are kept outside Git; verified manuscript release files are
-versioned separately. See the benchmark READMEs for source checksums,
-deduplication, split construction, negative-label rules, and evaluation
-limitations. Putative negatives are not experimentally verified negatives.
+## Inference
 
-## Predict new sites
+The [inference guide](experiment/sitecontext_kla/examples/README.md) provides
+example FASTA and candidate-site CSV inputs, expected output, checkpoint
+selection, and input validation rules. From `experiment/sitecontext_kla`, with
+dependencies installed from `requirements.txt`, run:
 
-Install the dependencies in `experiment/pcbert_kla_clean/requirements.txt`.
-The inference command uses one of the five fitted SiteContext-Kla checkpoints
-versioned in `artifacts/checkpoints/sitecontext-kla/` and the pinned
-`facebook/esm2_t30_150M_UR50D` snapshot. Its input is a FASTA of
-full-length proteins and a CSV of one-based candidate lysine positions; its
-output is a CSV of prediction scores. See the
-[inference guide](experiment/pcbert_kla_clean/examples/README.md) for a
-complete example, input rules, and checkpoint instructions. Scores are not
-calibrated probabilities of lactylation.
+```bash
+python scripts/predict_sitecontext_kla.py \
+  --proteins examples/proteins.fasta \
+  --sites examples/sites.csv \
+  --checkpoint ../../artifacts/checkpoints/sitecontext-kla/seed_42/model.pt \
+  --snapshot /path/to/esm2_t30_150M_UR50D/snapshots/a695f6045e2e32885fa60af20c13cb35398ce30c \
+  --output examples/predictions.csv \
+  --device auto
+```
 
-## Reproduce the study
+The frozen ESM2-150M snapshot must be obtained separately from its original
+provider at the pinned snapshot identifier. Candidate positions are one-based and must
+be lysines with 25 canonical residues on each side; the script does not score
+terminal sites lacking a complete window.
 
-The [benchmark protocol](experiment/pcbert_kla_clean/review_data/clear_lactyl_v1/README.md)
-and [Slurm jobs](experiment/pcbert_kla_clean/hpc/README.md) document the
-training and held-out evaluation. The
-[manuscript release](releases/sitecontext-kla-v1/README.md) provides a
-label-free site index and per-site scores for the reported evaluations. The
-[checkpoint catalog](artifacts/checkpoints/README.md) identifies all five
-training seeds for SiteContext-Kla and each reported comparator, including
-multi-file HybridKla runs and external pretrained backbones. Benchmark scores
-should be regenerated on the locked manifests, not compared with published
-scores from different splits.
+## Reproducibility resources
 
-Fitted five-seed checkpoints for TransKla, AttentionKla, PCBert-Kla, and
-adapted DeepKla are in the
-[v1.0.2 comparator release](releases/sitecontext-kla-v1/COMPARATOR_CHECKPOINTS.md).
-Adapted HybridKla checkpoints are catalogued but are not publicly distributed.
+Five fitted SiteContext-Kla checkpoints, seed reports, the training environment,
+and the [checkpoint catalog](artifacts/checkpoints/README.md) are in
+`artifacts/`. The [versioned release](https://github.com/kaleabnega/SiteContext-Kla/releases/tag/v1.0.2)
+also provides five-seed checkpoints for TransKla, AttentionKla, PCBert-Kla,
+and adapted DeepKla. Adapted HybridKla checkpoints are catalogued but are
+not publicly distributed. See the [Slurm documentation](experiment/sitecontext_kla/hpc/README.md)
+for training and evaluation commands and the [release notes](releases/sitecontext-kla-v1/README.md)
+for prediction-file formats and checksums.

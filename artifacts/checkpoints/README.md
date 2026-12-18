@@ -25,7 +25,7 @@ release assets contain fitted study checkpoints, not external pretrained
 backbones or source-derived labeled data.
 
 All paths below are relative to
-`experiment/pcbert_kla_clean/outputs/` in the HPC working copy. The five
+`experiment/sitecontext_kla/outputs/` in the HPC working copy. The five
 predefined seeds are **42, 123, 777, 2025, 3407**. `seed_42` for PCBert-Kla,
 DeepKla, and HybridKla is in `hpc_clear_lactyl_development`; the other four
 are in `hpc_r2_comparators_five_seeds`. Paths are training artifacts, not
@@ -58,8 +58,8 @@ publisher. The other models' dependency and adaptation details are in their
 training scripts and reports.
 
 For SiteContext-Kla inference, use
-[`predict_sitecontext_kla.py`](../../experiment/pcbert_kla_clean/scripts/predict_sitecontext_kla.py)
-and the [example](../../experiment/pcbert_kla_clean/examples/README.md).
+[`predict_sitecontext_kla.py`](../../experiment/sitecontext_kla/scripts/predict_sitecontext_kla.py)
+and the [example](../../experiment/sitecontext_kla/examples/README.md).
 The checkpoint's `report.json` records its selected epoch, training seed,
 benchmark and proteome hashes, and validation metrics. No checkpoint should
 be used on a differently indexed protein sequence without verifying the

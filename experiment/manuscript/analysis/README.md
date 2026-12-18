@@ -8,7 +8,7 @@ data. Input SHA-256 values and the locked manifest hash are recorded in
 `../revision/figures_generated/analysis_summary.json`.
 
 `generate_results.py` verifies the accession, position, and label of every
-model score against `experiment/pcbert_kla_clean/outputs/clear_lactyl_locked/
+model score against `experiment/sitecontext_kla/outputs/clear_lactyl_locked/
 model_manifest.csv`. It rejects missing, duplicated, nonfinite, and out-of-range
 scores. The script then regenerates threshold-0.5 metrics, ROC/PR curves,
 confusion matrices, predictor comparison, sequence-context heat map, and

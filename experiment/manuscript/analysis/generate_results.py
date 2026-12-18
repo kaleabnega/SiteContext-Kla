@@ -25,7 +25,7 @@ from sklearn.metrics import (
 )
 
 
-ROOT = Path(__file__).resolve().parents[2] / "pcbert_kla_clean"
+ROOT = Path(__file__).resolve().parents[2] / "sitecontext_kla"
 KEY = ["accession", "position_1based", "label"]
 SCORES = {
     "PCBert-Kla": ("pcbert_kla_predictions.csv", "score"),

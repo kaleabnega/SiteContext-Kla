@@ -1,9 +1,8 @@
 # PCBert-Kla Original Baseline
 
-This directory stores the cloned PCBert-Kla baseline materials used as the
-reference benchmark for this project. The baseline directory is retained to
-preserve the original data files and notebook-style implementation separately
-from the cleaned experimental framework.
+This directory contains the PCBert-Kla source notebook and benchmark files.
+They are kept separate from the SiteContext-Kla implementation and are not
+modified by the matched CLEAR-Lactyl evaluation.
 
 ## Contents
 
@@ -16,10 +15,8 @@ data/
 └── feature_test.csv
 ```
 
-The active implementation does not modify the baseline data files. The cleaned
-runner in `experiment/pcbert_kla_clean/` reads these files directly for
-replication, proposed-method evaluation, backbone comparison, and ablation
-experiments.
+The benchmark audit and comparator tools in `experiment/sitecontext_kla/`
+read these source files without altering them.
 
 ## Benchmark Role
 
@@ -30,15 +27,14 @@ The baseline provides:
 - physicochemical and residue-composition feature tables,
 - the original nominal test split retained for historical comparison.
 
-An audit found substantial exact train/test window overlap in this split; it
-must not be presented as an independent generalization estimate. See
-`experiment/pcbert_kla_clean/REVIEW_REVISION.md` for the corrected evaluation
-protocol and provenance limits.
+An audit found substantial exact train/test window overlap in this split, so
+scores on its nominal test set are not evidence of generalization to unseen
+sequence contexts. The primary evaluation protocol is documented in
+[`review_data/clear_lactyl_v1/README.md`](../../experiment/sitecontext_kla/review_data/clear_lactyl_v1/README.md).
 
-The original notebook is retained for reference. Reproducible experiments for
-this repository are conducted through:
+The original notebook is retained as source material. The source-comparison
+runner is:
 
 ```text
-experiment/pcbert_kla_clean/scripts/run_replication.py
-experiment/pcbert_kla_clean/main.ipynb
+experiment/sitecontext_kla/scripts/run_replication.py
 ```

@@ -37,7 +37,7 @@ before its result is presented as a comparison.
 ## CLEAR-Lactyl DeepKla-aligned experiment
 
 The project-owned PyTorch port is in
-`experiment/pcbert_kla_clean/src/pcbert_kla_clean/deepkla.py`; its
+`experiment/sitecontext_kla/src/sitecontext_kla/deepkla.py`; its
 validation-only runner is `scripts/run_deepkla_clear.py`. It retains the
 author script's residue-to-ID preprocessing (including the `Y`-to-OOV
 behavior), 200-position left padding, 128-dimensional embedding, dropout,
@@ -51,5 +51,5 @@ not numerically identical to Keras 2.0.6. Results must be labelled
 The runner reads the locked CLEAR-Lactyl training and validation partitions
 and produces `report.json`, `history.json`, `validation_predictions.csv`, and
 `best_model.pt`. The internal test is not evaluated. The HPC entry point is
-`experiment/pcbert_kla_clean/hpc/project_deepkla_clear.sbatch`; it requires a
+`experiment/sitecontext_kla/hpc/project_deepkla_clear.sbatch`; it requires a
 Slurm GPU allocation and the pinned project environment.

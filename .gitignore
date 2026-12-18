@@ -3,7 +3,7 @@
 artifacts/checkpoints/*/
 !artifacts/checkpoints/sitecontext-kla/
 artifacts/checkpoints/sitecontext-kla/*/validation_predictions.csv
-experiment/pcbert_kla_clean/examples/predictions.csv
+experiment/sitecontext_kla/examples/predictions.csv
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -11,13 +11,13 @@ __pycache__/
 research-documents/
 diagram.md
 drawio-architecture-*.md
-experiment/pcbert_kla_clean/outputs/*
-experiment/pcbert_kla_clean/downloaded-dataset/
+experiment/sitecontext_kla/outputs/*
+experiment/sitecontext_kla/downloaded-dataset/
 kaggle-outputs/
 experiment/manuscript/old/
 /experiment/manuscript/revision/
 /experiment/manuscript/revision.zip
 /experiment/manuscript/analysis/generate_sitecontext_figures.py
 baselines/upstream_sources/
-!experiment/pcbert_kla_clean/outputs/
-!experiment/pcbert_kla_clean/outputs/paper_reported_metrics.json
+!experiment/sitecontext_kla/outputs/
+!experiment/sitecontext_kla/outputs/paper_reported_metrics.json

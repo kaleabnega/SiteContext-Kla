@@ -34,7 +34,7 @@ Each PCBert-Kla archive likewise extracts under `artifacts/checkpoints/`.
 
 The [checkpoint catalog](../../artifacts/checkpoints/README.md) maps these
 files to training runs. The training scripts and environment specification
-are in `experiment/pcbert_kla_clean/`. External pretrained backbones are
+are in `experiment/sitecontext_kla/`. External pretrained backbones are
 distributed by their original providers; the release does not republish them.
 The SiteContext-Kla model itself is in the tagged source archive under
 `artifacts/checkpoints/sitecontext-kla/`.
